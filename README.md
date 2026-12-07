@@ -1,11 +1,10 @@
 # Rules, statistics and LLMs
 
-Two Python experiments from the supplied Fire AI assignment. Everything is local;
-no repository has been created or pushed on GitHub.
+
 
 The useful starting point is [DECISION_MATRIX.md](DECISION_MATRIX.md). The full
 measurements are in [RESULTS_A.md](RESULTS_A.md) and [RESULTS_B.md](RESULTS_B.md).
-Read [DEFENCE.md](DEFENCE.md) alongside the code before the interview.
+Read [DEFENCE.md](DEFENCE.md) alongside the code .
 
 ## Run the whole submission
 
