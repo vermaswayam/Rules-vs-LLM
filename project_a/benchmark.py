@@ -19,10 +19,12 @@ from .cohort import comparison_cases, repeat_case as consistency_case
 CORE_HOUR_USD = 0.04  # An explicit cloud CPU scenario, not laptop electricity/billing.
 
 
+# Pick a percentile from measured values, or None when no values exist.
 def percentile(values, p):
     return sorted(values)[min(len(values) - 1, int((len(values) - 1) * p))] if values else None
 
 
+# Compare accuracy, consistency, timing and cost across tax approaches.
 def run(client, live=False, live_limit=None):
     cases = read_json(ROOT / "project_a/tests/fixtures/tax_cases.json")
     methods = {}
@@ -273,6 +275,7 @@ def run(client, live=False, live_limit=None):
     return result
 
 
+# Measure what happens when a policy is updated or left stale.
 def migration_experiment(cases):
     new_cases = [c for c in cases if c["input"]["financial_year"] == "2025-26"]
     stale = hand_policy("2024-25")
@@ -319,6 +322,7 @@ def migration_experiment(cases):
     }
 
 
+# Compare recorded model responses using old and updated law bundles.
 def llm_migration_experiment(cases, client):
     """Compare genuine stale-bundle responses, never substitute the rule oracle."""
     new_cases = [c for c in cases if c["input"]["financial_year"] == "2025-26"]

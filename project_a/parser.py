@@ -11,6 +11,7 @@ from .models import TaxProfile
 AMOUNT = r"(?:rs\.?\s*|inr\s*|₹\s*)?(\d[\d,]*(?:\.\d+)?)\s*(crores?|cr\b|lakhs?|lacs?|lpa\b|lakh\b|l\b|k\b|thousand)?"
 
 
+# Convert amounts such as lakh or crore into whole rupees.
 def money(number, unit):
     multipliers = {"k": 1000, "thousand": 1000, "cr": 10000000}
     unit = (unit or "").lower()
@@ -28,6 +29,7 @@ def money(number, unit):
     return int(value)
 
 
+# Extract supported details and ask questions when important facts are unclear.
 def parse_description(text):
     if not isinstance(text, str) or not text.strip() or len(text) > 12000:
         return {
@@ -39,6 +41,7 @@ def parse_description(text):
     t = text.lower()
     values, questions, evidence = {}, [], []
 
+    # Keep the source phrase and flag conflicting values.
     def set_field(name, value, quote):
         if name in values and values[name] != value:
             questions.append(f"Conflicting {name}: {values[name]} and {value}. Which is correct?")

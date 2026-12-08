@@ -24,6 +24,7 @@ SCHEMA = {
 }
 
 
+# Ask the model to review a batch, then validate every returned alert.
 def review_with_llm(rows, reference, client, experiment):
     # Bounded context is part of this detector, and truncation is reported.
     visible = [{k: (v[:700] if isinstance(v, str) else v) for k, v in row.items()} for row in rows]
@@ -52,6 +53,7 @@ def review_with_llm(rows, reference, client, experiment):
     alerts = record["response"].get("alerts")
     if not isinstance(alerts, list):
         raise ModelOutputError("Invalid LLM alert list", record)
+    # Reject invalid row indices or problem names instead of trusting the model.
     result = []
     for item in alerts:
         if not isinstance(item, dict):

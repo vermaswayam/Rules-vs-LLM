@@ -1,10 +1,12 @@
 # Rules, statistics and LLMs
 
+I built two Python experiments for the Fire AI assignment. Project A compares
+approaches to Indian salary tax; Project B compares checks for NYC 311 data
+quality. I used Codex and Gemini during the work, as described in
+[AI_USAGE.md](AI_USAGE.md).
 
-
-The useful starting point is [DECISION_MATRIX.md](DECISION_MATRIX.md). The full
-measurements are in [RESULTS_A.md](RESULTS_A.md) and [RESULTS_B.md](RESULTS_B.md).
-Read [DEFENCE.md](DEFENCE.md) alongside the code .
+My decisions are in [DECISION_MATRIX.md](DECISION_MATRIX.md), with measurements
+and limitations in [RESULTS_A.md](RESULTS_A.md) and [RESULTS_B.md](RESULTS_B.md).
 
 ## Run the whole submission
 
@@ -21,12 +23,22 @@ this laptop. Accuracy/counts are deterministic; wall/CPU timings are measured ag
 and naturally change. Source acquisition and LLM calls use pinned recorded evidence
 by default, so an offline rerun does not consume API quota.
 
-The run manifest is the authoritative completion status. At the time of local
-implementation, the Gemini experiments require a free-tier API key. Unmeasured
-model cells are `N/A`; no rule-based stub is passed off as an LLM. All three tax
-paths and all three detector families have real implementations.
+The recorded run in `artifacts/run_manifest.json` reports `status: complete` and
+`pending: []`. Recorded Gemini responses are available in `data/experiments/gemini/`
+and can be replayed offline; an API key is needed only for new live calls. A
+completed experiment can still contain model errors or rejected outputs: those
+outcomes are documented in the results rather than hidden.
 
-## Fill the Gemini evidence
+The hand-authored policy and Codex-authored compiled JSON use the same fixed tax
+interpreter. They represent different policy-authoring paths, not two independent
+calculation engines. Gemini compilation was measured separately.
+
+In the recorded mixed data-quality batch, 82 rows were candidates, zero were
+successfully model-reviewed, and all 82 remained deferred after the model response
+failed validation. Gemini's separate detector baseline used a smaller 64-row
+cohort; it does not mean the mixed batch was fully adjudicated.
+
+## Optional: run new Gemini calls
 
 Copy `.env.example` to `.env` and set `GEMINI_API_KEY` to a Google AI Studio free-tier
 key. Do not commit `.env`. The documented model/paid-price assumptions are
@@ -36,13 +48,14 @@ configurable; choose a model actually available to your account.
 python reproduce.py --live --require-complete
 ```
 
-This fills missing calls, preserving actual prompts, outputs, model versions,
+This requests missing evidence, preserving actual prompts, outputs, model versions,
 token metadata and latency under `artifacts/live/`. Already recorded calls are
-replayed, so the command can resume across daily quota resets. The fixed Gemini comparison cohort contains 200 profiles; the deterministic regression suite contains 916. The live cohort
-may exceed a free-tier day's quota. Quota/network/model failures are reported and
-never replaced with fake successes. Exit code 2 means required external evidence
-is still missing; exit code 1 means a failed check. Default offline reproduction
-can finish with an explicit pending status and exit code 0.
+replayed, so existing matching evidence will not be generated again. The fixed
+Gemini comparison cohort contains 200 profiles; the deterministic regression
+suite contains 916. The live cohort may exceed a free-tier day's quota.
+Quota/network/model failures are reported and never replaced with fake successes.
+Exit code 2 means required evidence is still missing; exit code 1 means a check
+failed. Consult the resulting manifest rather than assuming every run is complete.
 
 For a small live connectivity experiment, `--live-limit 10` selects a smaller
 tax cohort. It is a development run, not completion of the full assignment.
@@ -57,6 +70,8 @@ that the configured key is absent. The export uses public 311 and synthetic inpu
 ```powershell
 python service.py
 ```
+
+This is a JSON API. Use the commands below to exercise it locally.
 
 The server listens on `127.0.0.1:8000`. It offers `GET /health` and JSON POST
 endpoints `/parse`, `/tax/text`, `/tax`, `/quality`. The tests exercise real local
@@ -152,10 +167,9 @@ project_a/      salary model, parser, rules, query LLM, compiled policies, tests
 project_b/      raw profiling, injector, reference fit, detectors, hybrid, tests
 common/        JSON/hash helpers and auditable Gemini REST client
 scripts/       acquisition, official validation, fixture authoring, report generation
+data/          input snapshots, source material and recorded model responses
+artifacts/     saved measurements and per-case evidence
+tests/         tests shared across the projects and API
 service.py     loopback JSON API
 reproduce.py   one-command checks, experiments and reports
 ```
-
-There is no framework layer around arithmetic, no vector database and no model
-training job. Each addition would need a concrete benefit that this assignment
-does not currently demonstrate.

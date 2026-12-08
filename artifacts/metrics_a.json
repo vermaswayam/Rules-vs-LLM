@@ -7,11 +7,11 @@
       "failures": [],
       "repeat_count": 10,
       "cases_with_identical_10_repeats": 916,
-      "latency_ms_median": 0.43759995605796576,
-      "latency_ms_p95": 0.6625999812968075,
+      "latency_ms_median": 0.2714500005822629,
+      "latency_ms_p95": 0.5403000104706734,
       "measured_calls": 9160,
-      "cpu_seconds": 5.390625,
-      "cpu_scenario_usd_per_1000": 6.538846433770014e-06,
+      "cpu_seconds": 4.109375,
+      "cpu_scenario_usd_per_1000": 4.984685832120331e-06,
       "llm_invoice_usd_per_1000": 0,
       "clause_ledger_fraction": 1.0,
       "policy_hashes": null,
@@ -25,11 +25,11 @@
       "failures": [],
       "repeat_count": 10,
       "cases_with_identical_10_repeats": 916,
-      "latency_ms_median": 0.37405002512969077,
-      "latency_ms_p95": 0.6208000122569501,
+      "latency_ms_median": 0.26160001289099455,
+      "latency_ms_p95": 0.5253999843262136,
       "measured_calls": 9160,
-      "cpu_seconds": 4.671875,
-      "cpu_scenario_usd_per_1000": 5.6670002426006784e-06,
+      "cpu_seconds": 3.96875,
+      "cpu_scenario_usd_per_1000": 4.8141072295002425e-06,
       "llm_invoice_usd_per_1000": 0,
       "clause_ledger_fraction": 1.0,
       "policy_hashes": {
@@ -1845,7 +1845,7 @@
     },
     "measurements": {
       "hand_rules": {
-        "patch_and_validation_seconds": 0.21827399998437613,
+        "patch_and_validation_seconds": 0.16463099999236874,
         "changed_fields": [
           "new_slabs",
           "rebate_new_threshold",
@@ -1855,7 +1855,7 @@
         "timing_scope": "Controlled in-memory patch plus full frozen-fixture validation; excludes original authoring, reading law and human review"
       },
       "compiled_codex": {
-        "patch_and_validation_seconds": 0.1847946000052616,
+        "patch_and_validation_seconds": 0.16607200002181344,
         "changed_fields": [
           "new_slabs",
           "rebate_new_threshold",
@@ -1865,7 +1865,7 @@
         "timing_scope": "Controlled in-memory patch plus full frozen-fixture validation; excludes original authoring, reading law and human review"
       },
       "llm_query": {
-        "bundle_load_seconds": 0.0009901999728754163,
+        "bundle_load_seconds": 0.011812100012321025,
         "live_accuracy_after_change": null,
         "timing_scope": "Prompt rule-bundle preparation only; not a model update/verification measurement"
       }

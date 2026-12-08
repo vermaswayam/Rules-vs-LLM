@@ -36,6 +36,7 @@ PROBLEMS = [
 ]
 
 
+# Parse an ISO timestamp; return None when it is missing or invalid.
 def timestamp(value):
     if not isinstance(value, str):
         return None
@@ -45,6 +46,7 @@ def timestamp(value):
         return None
 
 
+# Keep the project columns and normalize coordinate types at ingestion.
 def normalize(row):
     result = {column: row.get(column) for column in COLUMNS}
     # Socrata serializes numeric API fields as strings. Convert once at ingestion;
@@ -58,6 +60,7 @@ def normalize(row):
     return result
 
 
+# Split records by a stable hash so training and holdout stay repeatable.
 def load_split():
     raw = read_json(ROOT / "data/nyc/raw_2023.json")
     train, test = [], []
@@ -68,6 +71,7 @@ def load_split():
     return raw, train, test
 
 
+# Remove obvious structural failures without claiming every row is clean.
 def structural_controls(rows):
     """Exclude hard pre-existing failures; do not erase unusual semantic values.
 
@@ -97,6 +101,7 @@ def structural_controls(rows):
     return result
 
 
+# Count and describe issues observed before injecting any new problems.
 def profile_raw(raw):
     """Observations have different meanings; a missing closed date is not an error."""
     issues = {}

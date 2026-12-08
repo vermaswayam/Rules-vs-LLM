@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 import math
 
 
+# Learn baseline patterns from training rows, not the test batch.
 class Reference:
     def __init__(self, rows):
         self.columns = set(rows[0])
@@ -52,6 +53,7 @@ class Reference:
             self.status_counts[status] += 1
             for token in set(tokens(row.get("resolution_description") or "")):
                 self.status_tokens[status][token] += 1
+        # Summarize the observed types, durations, locations and text vocabulary.
         self.expected_types = {k: counts.most_common(1)[0][0] for k, counts in self.types.items()}
         self.minimum_duration = min(self.durations, default=0)
         self.geo = {}
@@ -63,6 +65,7 @@ class Reference:
         self.all_descriptors = set().union(*self.descriptors.values())
         self.all_tokens = set().union(*(set(c) for c in self.status_tokens.values()))
 
+    # Score how familiar the text is for a given status.
     def status_score(self, text, status):
         # Bernoulli-like token log-likelihood score; simple, inspectable baseline.
         words = set(tokens(text))
@@ -73,6 +76,7 @@ class Reference:
         )
 
 
+# Split text into lowercase words for the simple statistical baseline.
 def tokens(text):
     import re
 

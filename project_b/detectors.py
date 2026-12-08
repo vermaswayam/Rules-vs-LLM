@@ -16,6 +16,7 @@ NAME = re.compile(
 )
 
 
+# Look for common patterns that may contain personal information.
 def pii_evidence(text):
     found = []
     for label, pattern in [("email", EMAIL), ("phone", PHONE), ("explicit_name", NAME)]:
@@ -24,10 +25,12 @@ def pii_evidence(text):
     return found
 
 
+# Use a consistent representation to compare complete rows.
 def fingerprint(row):
     return json.dumps(row, sort_keys=True, ensure_ascii=True)
 
 
+# Run either the rule checks or the statistical baseline on a batch.
 def detect(rows, reference, family="rule"):
     if family not in ["rule", "statistical"]:
         raise ValueError("Use review_with_llm for actual model reviews")
@@ -47,6 +50,7 @@ def detect(rows, reference, family="rule"):
             }
         )
 
+    # Track previous rows for duplicate checks and group rows by agency.
     seen, near = {}, defaultdict(list)
     agency_batch = defaultdict(list)
     for i, row in enumerate(rows):
@@ -274,6 +278,7 @@ def detect(rows, reference, family="rule"):
                     i,
                     f"Contact shape or unusual contact vocabulary ({rare_contact_tokens} unseen tokens)",
                 )
+    # Compare each agency's batch null rate with its training baseline.
     for agency, indices in agency_batch.items():
         null_indices = [i for i in indices if rows[i].get("descriptor") is None]
         baseline_null, baseline_n = reference.agency_nulls[agency]

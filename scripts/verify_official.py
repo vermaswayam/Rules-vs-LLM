@@ -6,6 +6,7 @@ import json
 from common.io import ROOT, read_json, write_json, digest
 
 
+# Check the saved official calculator evidence against project outputs.
 def verify():
     folder = ROOT / "data/official_calculator"
     inputs, output = read_json(folder / "check_inputs.json"), read_json(

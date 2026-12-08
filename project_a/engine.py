@@ -28,10 +28,12 @@ CLAUSES = {
 }
 
 
+# Round income or payable tax to the nearest ten rupees.
 def round_ten(value):
     return (D(value) / 10).quantize(D(1), rounding=ROUND_HALF_UP) * 10
 
 
+# Apply each tax rate only to the income inside that slab.
 def _slabs(income, slabs):
     lower, tax, lines = D(0), D(0), []
     for upper, rate in slabs:
@@ -53,6 +55,7 @@ def _slabs(income, slabs):
     return tax, lines
 
 
+# Calculate one regime and keep a clause-linked breakdown.
 def calculate(profile: TaxProfile, regime="new", policy=None):
     if regime not in ["old", "new"]:
         raise ValueError("Regime must be old or new")
@@ -70,6 +73,7 @@ def calculate(profile: TaxProfile, regime="new", policy=None):
         "Standard deduction", min(profile.salary, p[f"standard_{regime}"]), "standard"
     )
     other = D(0)
+    # These additional exemptions and deductions apply to the old regime.
     if regime == "old":
         for index, period in enumerate(profile.hra_periods):
             exemption = max(
@@ -126,6 +130,7 @@ def calculate(profile: TaxProfile, regime="new", policy=None):
             allowed = min(available, D(amount))
             other += deduction(label, allowed, clause)
             available -= allowed
+    # Round taxable income before calculating slab tax.
     taxable_before_rounding = max(D(0), D(profile.salary) - standard - other)
     taxable = round_ten(taxable_before_rounding)
     slabs = [list(band) for band in p[f"{regime}_slabs"]]
@@ -139,6 +144,7 @@ def calculate(profile: TaxProfile, regime="new", policy=None):
 
     for line in slab_lines:
         entry("Slab tax", line.pop("amount"), f"{regime}_slabs", **line)
+    # Apply the resident rebate and any new-regime marginal relief.
     threshold, cap = p[f"rebate_{regime}_threshold"], p[f"rebate_{regime}_cap"]
     rebate = D(0)
     if profile.resident:
@@ -148,6 +154,7 @@ def calculate(profile: TaxProfile, regime="new", policy=None):
             rebate = max(D(0), base_tax - (taxable - threshold))
     entry("87A rebate including marginal relief", -rebate, "rebate")
     tax = base_tax - rebate
+    # Add surcharge, limit threshold jumps, then apply cess and final rounding.
     bands, rate = p[f"surcharge_{regime}"], D(0)
     for boundary, candidate in bands:
         if taxable > boundary:
@@ -169,6 +176,7 @@ def calculate(profile: TaxProfile, regime="new", policy=None):
     unrounded = after_relief + cess
     payable = round_ten(unrounded)
     entry("Final payable rounding", payable - unrounded, "tax_rounding")
+    # Every ledger entry must add up to the final payable amount.
     assert sum(D(row["amount"]) for row in ledger) == payable
     return {
         "financial_year": profile.financial_year,
@@ -185,6 +193,7 @@ def calculate(profile: TaxProfile, regime="new", policy=None):
     }
 
 
+# Calculate both regimes and recommend the lower payable amount.
 def compare(profile, policy=None):
     old, new = calculate(profile, "old", policy), calculate(profile, "new", policy)
     difference = old["tax_payable"] - new["tax_payable"]

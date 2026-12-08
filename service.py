@@ -7,6 +7,7 @@ production authentication, rate limiting and durable review queues are design wo
 import argparse
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from common.io import ROOT, read_json
 from common.gemini import Gemini
 from project_a.models import TaxProfile
 from project_a.engine import compare
@@ -17,7 +18,32 @@ from project_a.parser import parse_description
 MAX_BODY = 256_000
 
 
+# Route a JSON request to the relevant tax or data-quality function.
 def dispatch(path, payload):
+    if path == "/quality/demo":
+        from project_b.data import load_split, structural_controls, PROBLEMS
+        from project_b.reference import Reference
+        from project_b.injector import inject
+        from project_b.hybrid import run_hybrid
+
+        problem = payload.get("problem")
+        if problem not in PROBLEMS:
+            raise ValueError("Choose one of the supported corruption types")
+        rate = payload.get("rate", 0.1)
+        if type(rate) not in (int, float) or not 0.01 <= rate <= 0.5:
+            raise ValueError("Rate must be between 1% and 50%")
+        _, train, holdout = load_split()
+        reference = Reference(train)
+        rows = structural_controls(holdout)[:200]
+        batch = inject(rows, problem, rate, 17, reference)
+        result = run_hybrid(batch["rows"], reference)
+        alerts = [a for a in result["alerts"] if a["problem"] == problem]
+        detected = {a["row_index"] for a in alerts} & batch["positive_indices"]
+        return {"problem": problem, "rows": len(batch["rows"]),
+                "injected": len(batch["positive_indices"]), "detected": len(detected),
+                "other_alerts": len({a["row_index"] for a in alerts} - batch["positive_indices"]),
+                "candidate_rows": result["candidate_rows"], "deferred_rows": result["deferred_rows"],
+                "unit": batch["unit"], "alerts": alerts[:8]}
     if path == "/parse":
         return parse_description(payload.get("text"))
     if path == "/tax/text":
@@ -68,6 +94,7 @@ def dispatch(path, payload):
     raise LookupError("Unknown endpoint")
 
 
+# Translate local HTTP requests and errors into JSON responses.
 class Handler(BaseHTTPRequestHandler):
     def _respond(self, status, value):
         body = json.dumps(value, ensure_ascii=False).encode("utf-8")
@@ -80,6 +107,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/health":
             self._respond(200, {"status": "ok", "supported_years": ["2024-25", "2025-26"]})
+        elif self.path == "/api/metrics":
+            a = read_json(ROOT / "artifacts/metrics_a.json")
+            b = read_json(ROOT / "artifacts/metrics_b.json")
+            self._respond(200, {"a": {"rules": a["methods"]["hand_rules"], "llm": a["methods"]["llm_query"], "official": a["official_checks_verified"], "descriptions": a["parser"]["total"]},
+                "b": {"rows": b["dataset_manifest"]["rows"], "summary": b["summary"], "llm_summary": b["llm_summary"], "issues": b["profile"]["issues"], "hybrid": b["mixed_hybrid"]}})
         else:
             self._respond(
                 404, {"error": "Use GET /health or POST /parse, /tax, /tax/text, /quality"}

@@ -123,9 +123,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 9812.16785192891,
-      "cpu_seconds_per_million": 99.8263888888889,
-      "cpu_scenario_usd_per_million": 0.0011091820987654323,
+      "throughput_rows_second": 9879.890717258098,
+      "cpu_seconds_per_million": 98.37962962962963,
+      "cpu_scenario_usd_per_million": 0.0010931069958847737,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -148,9 +148,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 4585.837515682141,
-      "cpu_seconds_per_million": 217.01388888888889,
-      "cpu_scenario_usd_per_million": 0.0024112654320987653,
+      "throughput_rows_second": 5134.806499764937,
+      "cpu_seconds_per_million": 192.4189814814815,
+      "cpu_scenario_usd_per_million": 0.0021379886831275723,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -173,9 +173,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 4165.86676227874,
-      "cpu_seconds_per_million": 227.14120370370372,
-      "cpu_scenario_usd_per_million": 0.002523791152263375,
+      "throughput_rows_second": 3286.8171607657805,
+      "cpu_seconds_per_million": 292.2453703703704,
+      "cpu_scenario_usd_per_million": 0.003247170781893004,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Accepted hard checks; semantic alerts deferred when no model evidence exists"
     },
@@ -198,9 +198,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 9384.524641717746,
-      "cpu_seconds_per_million": 105.61342592592592,
-      "cpu_scenario_usd_per_million": 0.001173482510288066,
+      "throughput_rows_second": 11014.760288458112,
+      "cpu_seconds_per_million": 91.14583333333334,
+      "cpu_scenario_usd_per_million": 0.0010127314814814816,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -223,9 +223,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 3374.242799002488,
-      "cpu_seconds_per_million": 286.4583333333333,
-      "cpu_scenario_usd_per_million": 0.0031828703703703706,
+      "throughput_rows_second": 4414.764328996987,
+      "cpu_seconds_per_million": 222.80092592592592,
+      "cpu_scenario_usd_per_million": 0.002475565843621399,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -248,9 +248,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 2460.5651713728594,
-      "cpu_seconds_per_million": 405.09259259259255,
-      "cpu_scenario_usd_per_million": 0.004501028806584362,
+      "throughput_rows_second": 3428.6481650031747,
+      "cpu_seconds_per_million": 287.9050925925926,
+      "cpu_scenario_usd_per_million": 0.0031989454732510294,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Accepted hard checks; semantic alerts deferred when no model evidence exists"
     },
@@ -273,9 +273,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 8967.20990149431,
-      "cpu_seconds_per_million": 109.95370370370371,
-      "cpu_scenario_usd_per_million": 0.0012217078189300412,
+      "throughput_rows_second": 11303.261912343085,
+      "cpu_seconds_per_million": 86.80555555555556,
+      "cpu_scenario_usd_per_million": 0.0009645061728395062,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -298,35 +298,35 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 3690.4007959406235,
+      "throughput_rows_second": 5267.220482403203,
+      "cpu_seconds_per_million": 185.18518518518516,
+      "cpu_scenario_usd_per_million": 0.0020576131687242796,
+      "llm_invoice_usd_per_million": 0,
+      "explanation": "Concrete row/batch predicate and support counts"
+    },
+    {
+      "problem": "date_format",
+      "family": "hybrid",
+      "trials": 9,
+      "detected_rows": 576,
+      "injected_rows": 576,
+      "recall": 1.0,
+      "recall_wilson_95": [
+        0.9933747423434263,
+        1
+      ],
+      "batch_detection_rate": 1.0,
+      "control_alerts": 0,
+      "control_rows": 1200,
+      "control_alert_rate_proxy_far": 0.0,
+      "control_rate_wilson_95": [
+        0,
+        0.00319111750250199
+      ],
+      "throughput_rows_second": 3721.1183077037185,
       "cpu_seconds_per_million": 266.2037037037037,
       "cpu_scenario_usd_per_million": 0.0029578189300411522,
       "llm_invoice_usd_per_million": 0,
-      "explanation": "Concrete row/batch predicate and support counts"
-    },
-    {
-      "problem": "date_format",
-      "family": "hybrid",
-      "trials": 9,
-      "detected_rows": 576,
-      "injected_rows": 576,
-      "recall": 1.0,
-      "recall_wilson_95": [
-        0.9933747423434263,
-        1
-      ],
-      "batch_detection_rate": 1.0,
-      "control_alerts": 0,
-      "control_rows": 1200,
-      "control_alert_rate_proxy_far": 0.0,
-      "control_rate_wilson_95": [
-        0,
-        0.00319111750250199
-      ],
-      "throughput_rows_second": 2899.4203950240153,
-      "cpu_seconds_per_million": 337.09490740740745,
-      "cpu_scenario_usd_per_million": 0.0037454989711934164,
-      "llm_invoice_usd_per_million": 0,
       "explanation": "Accepted hard checks; semantic alerts deferred when no model evidence exists"
     },
     {
@@ -348,9 +348,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 9794.950867170905,
-      "cpu_seconds_per_million": 104.16666666666667,
-      "cpu_scenario_usd_per_million": 0.0011574074074074073,
+      "throughput_rows_second": 11623.541891951723,
+      "cpu_seconds_per_million": 85.35879629629629,
+      "cpu_scenario_usd_per_million": 0.0009484310699588478,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -373,9 +373,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 3575.020497534192,
-      "cpu_seconds_per_million": 276.33101851851853,
-      "cpu_scenario_usd_per_million": 0.0030703446502057612,
+      "throughput_rows_second": 4932.969846592417,
+      "cpu_seconds_per_million": 189.52546296296296,
+      "cpu_scenario_usd_per_million": 0.002105838477366255,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -398,9 +398,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 2817.1582151343455,
-      "cpu_seconds_per_million": 351.5625,
-      "cpu_scenario_usd_per_million": 0.00390625,
+      "throughput_rows_second": 3648.2496830224322,
+      "cpu_seconds_per_million": 267.650462962963,
+      "cpu_scenario_usd_per_million": 0.002973894032921811,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Accepted hard checks; semantic alerts deferred when no model evidence exists"
     },
@@ -423,9 +423,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 8953.647167594943,
-      "cpu_seconds_per_million": 114.00096694796062,
-      "cpu_scenario_usd_per_million": 0.0012666774105328958,
+      "throughput_rows_second": 11269.401603358205,
+      "cpu_seconds_per_million": 86.53085443037975,
+      "cpu_scenario_usd_per_million": 0.0009614539381153306,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -448,9 +448,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 3479.8623765879074,
-      "cpu_seconds_per_million": 278.8216420534458,
-      "cpu_scenario_usd_per_million": 0.003098018245038287,
+      "throughput_rows_second": 5155.867550498406,
+      "cpu_seconds_per_million": 196.41130450070324,
+      "cpu_scenario_usd_per_million": 0.0021823478277855917,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -473,9 +473,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 2667.3514493377193,
-      "cpu_seconds_per_million": 366.72600210970467,
-      "cpu_scenario_usd_per_million": 0.004074733356774497,
+      "throughput_rows_second": 3683.306962129424,
+      "cpu_seconds_per_million": 270.58060829817157,
+      "cpu_scenario_usd_per_million": 0.0030064512033130177,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Accepted hard checks; semantic alerts deferred when no model evidence exists"
     },
@@ -498,9 +498,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 8103.439089684318,
-      "cpu_seconds_per_million": 120.86849507735585,
-      "cpu_scenario_usd_per_million": 0.0013429832786372874,
+      "throughput_rows_second": 11573.962206292175,
+      "cpu_seconds_per_million": 86.53085443037975,
+      "cpu_scenario_usd_per_million": 0.0009614539381153306,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -523,9 +523,9 @@
         0.0001471151604173341,
         0.004705350479580485
       ],
-      "throughput_rows_second": 3542.244708851516,
-      "cpu_seconds_per_million": 276.07463080168776,
-      "cpu_scenario_usd_per_million": 0.0030674958977965306,
+      "throughput_rows_second": 5134.011649407043,
+      "cpu_seconds_per_million": 193.66429324894514,
+      "cpu_scenario_usd_per_million": 0.002151825480543835,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -548,9 +548,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 3304.350265967245,
-      "cpu_seconds_per_million": 296.67721518987344,
-      "cpu_scenario_usd_per_million": 0.0032964135021097047,
+      "throughput_rows_second": 3645.6848147513483,
+      "cpu_seconds_per_million": 270.58060829817157,
+      "cpu_scenario_usd_per_million": 0.0030064512033130177,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Accepted hard checks; semantic alerts deferred when no model evidence exists"
     },
@@ -573,9 +573,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 12971.224779077038,
-      "cpu_seconds_per_million": 76.67824074074073,
-      "cpu_scenario_usd_per_million": 0.000851980452674897,
+      "throughput_rows_second": 11439.13901419496,
+      "cpu_seconds_per_million": 85.35879629629629,
+      "cpu_scenario_usd_per_million": 0.0009484310699588478,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -598,9 +598,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 5514.785292334022,
-      "cpu_seconds_per_million": 177.95138888888889,
-      "cpu_scenario_usd_per_million": 0.0019772376543209878,
+      "throughput_rows_second": 5337.077721631446,
+      "cpu_seconds_per_million": 179.39814814814815,
+      "cpu_scenario_usd_per_million": 0.001993312757201646,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -623,9 +623,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 2303.390135990299,
-      "cpu_seconds_per_million": 399.3055555555556,
-      "cpu_scenario_usd_per_million": 0.004436728395061729,
+      "throughput_rows_second": 3698.9940825241456,
+      "cpu_seconds_per_million": 264.75694444444446,
+      "cpu_scenario_usd_per_million": 0.002941743827160494,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Accepted hard checks; semantic alerts deferred when no model evidence exists"
     },
@@ -648,9 +648,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 7727.293508974967,
-      "cpu_seconds_per_million": 118.63425925925927,
-      "cpu_scenario_usd_per_million": 0.001318158436213992,
+      "throughput_rows_second": 11430.559982701305,
+      "cpu_seconds_per_million": 85.35879629629629,
+      "cpu_scenario_usd_per_million": 0.0009484310699588478,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -673,9 +673,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 3378.0931721325337,
-      "cpu_seconds_per_million": 287.9050925925926,
-      "cpu_scenario_usd_per_million": 0.0031989454732510294,
+      "throughput_rows_second": 5281.198127893845,
+      "cpu_seconds_per_million": 182.29166666666669,
+      "cpu_scenario_usd_per_million": 0.0020254629629629633,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -698,9 +698,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 2646.792911704592,
-      "cpu_seconds_per_million": 373.2638888888889,
-      "cpu_scenario_usd_per_million": 0.004147376543209877,
+      "throughput_rows_second": 3740.3071498738755,
+      "cpu_seconds_per_million": 267.650462962963,
+      "cpu_scenario_usd_per_million": 0.002973894032921811,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Accepted hard checks; semantic alerts deferred when no model evidence exists"
     },
@@ -723,9 +723,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 9121.459838572848,
-      "cpu_seconds_per_million": 108.50694444444444,
-      "cpu_scenario_usd_per_million": 0.0012056327160493826,
+      "throughput_rows_second": 11869.840604245275,
+      "cpu_seconds_per_million": 83.91203703703702,
+      "cpu_scenario_usd_per_million": 0.0009323559670781892,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -748,9 +748,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 3526.6722549243777,
-      "cpu_seconds_per_million": 274.8842592592593,
-      "cpu_scenario_usd_per_million": 0.0030542695473251033,
+      "throughput_rows_second": 5244.021051171221,
+      "cpu_seconds_per_million": 192.4189814814815,
+      "cpu_scenario_usd_per_million": 0.0021379886831275723,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -773,9 +773,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 2626.6447082266827,
-      "cpu_seconds_per_million": 381.94444444444446,
-      "cpu_scenario_usd_per_million": 0.004243827160493827,
+      "throughput_rows_second": 3763.306162032016,
+      "cpu_seconds_per_million": 261.8634259259259,
+      "cpu_scenario_usd_per_million": 0.0029095936213991767,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Accepted hard checks; semantic alerts deferred when no model evidence exists"
     },
@@ -798,9 +798,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 8300.437087388584,
-      "cpu_seconds_per_million": 120.08101851851852,
-      "cpu_scenario_usd_per_million": 0.0013342335390946502,
+      "throughput_rows_second": 10802.57749512408,
+      "cpu_seconds_per_million": 88.25231481481481,
+      "cpu_scenario_usd_per_million": 0.0009805812757201645,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -823,9 +823,9 @@
         0.0001471151604173341,
         0.004705350479580485
       ],
-      "throughput_rows_second": 3622.3269364631983,
-      "cpu_seconds_per_million": 266.2037037037037,
-      "cpu_scenario_usd_per_million": 0.0029578189300411522,
+      "throughput_rows_second": 5237.767231050025,
+      "cpu_seconds_per_million": 193.86574074074073,
+      "cpu_scenario_usd_per_million": 0.0021540637860082306,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -848,9 +848,9 @@
         0.0001471151604173341,
         0.004705350479580485
       ],
-      "throughput_rows_second": 2411.9227774672636,
-      "cpu_seconds_per_million": 399.3055555555556,
-      "cpu_scenario_usd_per_million": 0.004436728395061729,
+      "throughput_rows_second": 3320.5946508710736,
+      "cpu_seconds_per_million": 295.1388888888889,
+      "cpu_scenario_usd_per_million": 0.0032793209876543212,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Accepted hard checks; semantic alerts deferred when no model evidence exists"
     },
@@ -873,9 +873,9 @@
         0,
         0.00319111750250199
       ],
-      "throughput_rows_second": 7984.956931825383,
-      "cpu_seconds_per_million": 122.97453703703702,
-      "cpu_scenario_usd_per_million": 0.001366383744855967,
+      "throughput_rows_second": 11191.00823222468,
+      "cpu_seconds_per_million": 86.80555555555556,
+      "cpu_scenario_usd_per_million": 0.0009645061728395062,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -898,9 +898,9 @@
         0.0063418336421987576,
         0.018446809647749023
       ],
-      "throughput_rows_second": 3866.958717528265,
-      "cpu_seconds_per_million": 256.0763888888889,
-      "cpu_scenario_usd_per_million": 0.0028452932098765433,
+      "throughput_rows_second": 4935.903860746173,
+      "cpu_seconds_per_million": 205.4398148148148,
+      "cpu_scenario_usd_per_million": 0.002282664609053498,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -923,9 +923,9 @@
         0.0063418336421987576,
         0.018446809647749023
       ],
-      "throughput_rows_second": 2733.995179537105,
-      "cpu_seconds_per_million": 361.6898148148148,
-      "cpu_scenario_usd_per_million": 0.004018775720164609,
+      "throughput_rows_second": 3438.6708595223977,
+      "cpu_seconds_per_million": 286.4583333333333,
+      "cpu_scenario_usd_per_million": 0.0031828703703703706,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Accepted hard checks; semantic alerts deferred when no model evidence exists"
     },
@@ -948,9 +948,9 @@
         0.016878255322052452,
         0.0344919581678286
       ],
-      "throughput_rows_second": 7251.435884978833,
-      "cpu_seconds_per_million": 130.20833333333334,
-      "cpu_scenario_usd_per_million": 0.0014467592592592594,
+      "throughput_rows_second": 11559.143266846473,
+      "cpu_seconds_per_million": 83.91203703703702,
+      "cpu_scenario_usd_per_million": 0.0009323559670781892,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -973,9 +973,9 @@
         0.016878255322052452,
         0.0344919581678286
       ],
-      "throughput_rows_second": 3194.5661140860275,
-      "cpu_seconds_per_million": 299.47916666666663,
-      "cpu_scenario_usd_per_million": 0.003327546296296296,
+      "throughput_rows_second": 5375.834816114595,
+      "cpu_seconds_per_million": 185.18518518518516,
+      "cpu_scenario_usd_per_million": 0.0020576131687242796,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Concrete row/batch predicate and support counts"
     },
@@ -998,9 +998,9 @@
         0.016878255322052452,
         0.0344919581678286
       ],
-      "throughput_rows_second": 2670.7273592326105,
-      "cpu_seconds_per_million": 364.58333333333337,
-      "cpu_scenario_usd_per_million": 0.004050925925925927,
+      "throughput_rows_second": 3677.239058110778,
+      "cpu_seconds_per_million": 270.54398148148147,
+      "cpu_scenario_usd_per_million": 0.0030060442386831278,
       "llm_invoice_usd_per_million": 0,
       "explanation": "Accepted hard checks; semantic alerts deferred when no model evidence exists"
     }
@@ -1745,8 +1745,8 @@
   "llm_status": "measured",
   "mixed_hybrid": {
     "rows": 1220,
-    "wall_seconds": 0.987037600018084,
-    "throughput_rows_second": 1236.0218090756093,
+    "wall_seconds": 0.681251500005601,
+    "throughput_rows_second": 1790.8217449649208,
     "candidate_rows": 82,
     "reviewed_rows": 0,
     "deferred_rows": 82,

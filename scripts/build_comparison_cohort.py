@@ -4,6 +4,7 @@ import re
 from common.io import ROOT, read_json, write_json
 
 
+# Freeze a balanced model comparison cohort before looking at model answers.
 def main():
     cases = read_json(ROOT / "project_a/tests/fixtures/tax_cases.json")
     chosen = []

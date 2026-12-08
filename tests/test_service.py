@@ -62,3 +62,15 @@ class ServiceTests(unittest.TestCase):
                     "method": "llm",
                 },
             )
+
+    def test_recorded_metrics_are_served(self):
+        with urlopen(self.base + "/api/metrics") as response:
+            metrics = json.load(response)
+        self.assertEqual(metrics["a"]["rules"]["case_count"], 916)
+        self.assertEqual(metrics["b"]["rows"], 12000)
+
+    def test_quality_demo_detects_injected_chronology(self):
+        result = dispatch("/quality/demo", {"problem": "negative_duration", "rate": 0.1})
+        self.assertEqual(result["injected"], 20)
+        self.assertEqual(result["detected"], 20)
+        self.assertTrue(result["alerts"])

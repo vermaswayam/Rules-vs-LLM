@@ -12,6 +12,7 @@ import hashlib
 import json
 
 
+# Compare policy values, treating equivalent decimal strings equally.
 def equivalent(left, right):
     if isinstance(left, list) and isinstance(right, list):
         return len(left) == len(right) and all(equivalent(a,b) for a,b in zip(left,right))
@@ -23,6 +24,7 @@ def equivalent(left, right):
     return type(left) is type(right) and left == right
 
 
+# Check saved model candidates against fixtures and policy differences.
 def review_and_promote():
     records = []
     for path in (ROOT/'artifacts/live').glob('*.json'):

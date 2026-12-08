@@ -16,6 +16,7 @@ from .models import TaxProfile
 from .policy import hand_policy
 
 
+# Check the policy structure, year, rates and limits before using it.
 def validate_policy(policy, year):
     expected = hand_policy(year)
     if not isinstance(policy, dict) or set(policy) != set(expected):
@@ -67,16 +68,19 @@ def validate_policy(policy, year):
     return policy
 
 
+# Load the saved candidate once per year and reuse the validated policy.
 @lru_cache(maxsize=2)
 def load_policy(year):
     path = ROOT / f"project_a/policies/compiled_{year}.json"
     return validate_policy(read_json(path), year)
 
 
+# Run a compiled policy through the same interpreter as the hand policy.
 def compiled_compare(profile):
     return compare(profile, load_policy(profile.financial_year))
 
 
+# Compare both regime results against the frozen expected cases.
 def acceptance(policy, year):
     validate_policy(policy, year)
     failures = []
@@ -98,6 +102,7 @@ def acceptance(policy, year):
     return failures
 
 
+# Ask Gemini for policy data and save it only if automated checks pass.
 def compile_with_gemini(year, client):
     template = hand_policy(year)
     # Only schema/types are provided, not the answer's numerical values.

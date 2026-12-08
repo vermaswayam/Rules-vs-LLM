@@ -16,6 +16,7 @@ STAT_WINNERS = {"agency_null_spike"}
 REVIEW_PROBLEMS = {"zip_borough", "complaint_descriptor", "resolution_status", "personal_data"}
 
 
+# Combine the selected checks and optionally ask the model to review candidates.
 def run_hybrid(rows, reference, client=None, review_budget=32):
     rules = detect(rows, reference, "rule")
     stats = detect(rows, reference, "statistical")
@@ -29,12 +30,14 @@ def run_hybrid(rows, reference, client=None, review_budget=32):
     for candidate in candidates:
         accepted.append({**candidate, "triage_state": "needs_review", "severity": "warning"})
     unique_indices = sorted({a["row_index"] for a in candidates})
+    # Limit model work; remaining candidate rows stay deferred.
     reviewed_indices = unique_indices[:review_budget]
     records, llm_alerts = [], []
     if client is not None and reviewed_indices:
         subset = [rows[i] for i in reviewed_indices]
         llm_alerts, record = review_with_llm(subset, reference, client, "hybrid_review")
         records.append(record)
+        # Convert model indices from the small review batch back to original rows.
         for alert in llm_alerts:
             alert["row_index"] = reviewed_indices[alert["row_index"]]
         model_keys = {(a["problem"], a["row_index"]) for a in llm_alerts}

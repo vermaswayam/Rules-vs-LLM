@@ -18,6 +18,7 @@ from project_b.llm_review import review_with_llm
 from project_b.hybrid import run_hybrid
 
 
+# Build the list of Gemini experiments before making calls.
 def planned_jobs(client, rows_limit=1200, llm_rows=64, live_limit=None):
     cases = read_json(ROOT/'project_a/tests/fixtures/tax_cases.json')
     jobs = []
@@ -41,6 +42,7 @@ def planned_jobs(client, rows_limit=1200, llm_rows=64, live_limit=None):
     return jobs
 
 
+# Run the planned jobs and save progress as evidence arrives.
 def acquire(client, rows_limit=1200, llm_rows=64, live_limit=None, workers=3):
     jobs = planned_jobs(client, rows_limit, llm_rows, live_limit)
     results = []

@@ -6,6 +6,7 @@
 .idea/
 .tools/
 tmp/
+/output/
 __pycache__/
 *.py[cod]
 .pytest_cache/

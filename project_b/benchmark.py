@@ -20,6 +20,7 @@ SEEDS = [17, 29, 44]
 RATES = [0.01, 0.05, 0.10]
 
 
+# Estimate a confidence interval for a measured proportion.
 def wilson(successes, total):
     if not total:
         return [None, None]
@@ -30,6 +31,7 @@ def wilson(successes, total):
     return [max(0, center - half), min(1, center + half)]
 
 
+# Compare detector alerts with the injector's known labels.
 def evaluate(alerts, problem, positive, n):
     predicted = {a["row_index"] for a in alerts if a["problem"] == problem}
     tp = len(predicted & positive)
@@ -51,6 +53,7 @@ def _call(rows, reference, family):
     return detect(rows, reference, family), None
 
 
+# Keep invalid model responses visible as measured failures.
 def measured_review(rows, reference, client, experiment):
     try:
         alerts, record = review_with_llm(rows, reference, client, experiment)
@@ -60,6 +63,7 @@ def measured_review(rows, reference, client, experiment):
         return [], exc.record, str(exc)
 
 
+# Build the training reference and fixed holdout samples.
 def prepare_inputs(rows_limit=1200, llm_rows=64):
     raw, train, holdout = load_split()
     reference = Reference(train)
@@ -69,6 +73,7 @@ def prepare_inputs(rows_limit=1200, llm_rows=64):
     return raw, train, holdout, reference, controls, cohort
 
 
+# Put different corruptions in separate segments of one batch.
 def mixed_batch(controls, reference):
     rows, truth = [], {}
     segment = max(1, len(controls)//len(PROBLEMS))
@@ -81,6 +86,7 @@ def mixed_batch(controls, reference):
     return rows, truth
 
 
+# Measure detection, control alerts, timing and model-review results.
 def run(client, rows_limit=1200, llm_rows=64):
     raw, train, holdout, reference, controls, cohort = prepare_inputs(rows_limit, llm_rows)
     profile = profile_raw(raw)

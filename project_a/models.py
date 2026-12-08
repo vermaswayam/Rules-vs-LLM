@@ -5,6 +5,7 @@ from dataclasses import dataclass, field, fields
 
 @dataclass(frozen=True)
 class HRAPeriod:
+    # HRA amounts must refer to the same period and salary basis.
     salary_basis: int
     received: int
     rent: int
@@ -19,6 +20,7 @@ class HRAPeriod:
             )
 
 
+# Accept only nonnegative whole-rupee amounts.
 def _money(name, value):
     if type(value) is not int or value < 0:
         raise ValueError(f"{name} must be a nonnegative whole-rupee integer")
@@ -26,6 +28,7 @@ def _money(name, value):
 
 @dataclass(frozen=True)
 class TaxProfile:
+    # One validated salary profile; optional claims default to zero.
     salary: int
     financial_year: str
     age: int
@@ -98,6 +101,7 @@ class TaxProfile:
                 "HRA and its salary basis are components of gross salary, not additional income"
             )
 
+    # Convert JSON input into validated profile and HRA objects.
     @classmethod
     def from_dict(cls, value):
         if not isinstance(value, dict):

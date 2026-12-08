@@ -26,6 +26,7 @@ FIELDS = "unique_key,created_date,closed_date,agency,complaint_type,descriptor,r
 API = "https://data.cityofnewyork.us/resource/erm2-nwe9.json"
 
 
+# Download one public source and return its contents.
 def fetch(url):
     req = Request(
         url, headers={"User-Agent": "FireAI-assignment/1.0 (public research)", "Accept": "*/*"}
@@ -40,6 +41,7 @@ def fetch(url):
             time.sleep(1)
 
 
+# Save official source snapshots and assemble the NYC sample.
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--per-month", type=int, default=1000)

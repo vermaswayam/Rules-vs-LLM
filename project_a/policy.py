@@ -1,6 +1,7 @@
 """Hand-authored policy. Year is an explicit input, never the machine's date."""
 
 
+# Return the hand-authored limits and rates for the requested year.
 def hand_policy(year):
     if year not in ["2024-25", "2025-26"]:
         raise ValueError("Unsupported financial year")

@@ -15,6 +15,7 @@ from urllib.request import Request, urlopen
 from .io import ROOT, read_json, write_json
 
 
+# Load local settings without replacing variables already set in the environment.
 def load_env():
     path = ROOT / ".env"
     if path.exists():
@@ -24,6 +25,7 @@ def load_env():
                 os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 
+# Use this when a required response cannot be obtained or replayed.
 class GeminiUnavailable(RuntimeError):
     pass
 
@@ -36,6 +38,7 @@ class ModelOutputError(ValueError):
         self.record = record
 
 
+# Share API calls, replay, timing and usage records across both projects.
 class Gemini:
     def __init__(self, live=False):
         load_env()
@@ -48,7 +51,9 @@ class Gemini:
         self.output_price = float(os.getenv("GEMINI_OUTPUT_USD_PER_MILLION", "2.50"))
         self.interval = float(os.getenv("GEMINI_REQUEST_INTERVAL_SECONDS", "6"))
 
+    # Replay a matching response first; make a live call only when enabled.
     def generate(self, prompt, schema, experiment, repeat=None):
+        # The request hash identifies the exact model, prompt, schema and repeat.
         material = json.dumps([self.model, prompt, schema, repeat], sort_keys=True)
         key = hashlib.sha256(material.encode()).hexdigest()
         path = ROOT / "artifacts/live" / f"{key}.json"

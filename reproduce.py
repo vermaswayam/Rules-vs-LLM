@@ -11,6 +11,7 @@ from common.io import ROOT, read_json, write_json, digest
 from common.gemini import Gemini
 
 
+# Verify saved inputs, run tests and benchmarks, then regenerate reports.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -48,6 +49,7 @@ def main():
             [sys.executable, str(ROOT / "scripts/fetch_sources.py")], check=True, cwd=ROOT
         )
     started = time.perf_counter()
+    # Stop if the pinned dataset or official source files have changed.
     manifest = read_json(ROOT / "data/nyc/manifest.json")
     if digest(ROOT / "data/nyc/raw_2023.json") != manifest["sha256"]:
         raise SystemExit("Raw data checksum mismatch; do not silently benchmark changed data")
@@ -57,6 +59,7 @@ def main():
     from scripts.verify_official import verify
 
     verify()
+    # Run the test suite before producing new benchmark results.
     suite = unittest.defaultTestLoader.discover(str(ROOT), pattern="test_*.py")
     tests = unittest.TextTestRunner(stream=sys.stdout, verbosity=1).run(suite)
     if not tests.wasSuccessful():
@@ -78,6 +81,7 @@ def main():
     from scripts.render_reports import render
 
     render(a, b)
+    # Record missing evidence instead of presenting an incomplete run as complete.
     pending = []
     if a["official_checks_verified"] < 30:
         pending.append("At least 30 evidenced official calculator checks")

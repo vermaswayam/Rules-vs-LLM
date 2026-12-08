@@ -9,6 +9,7 @@ from project_b.injector import inject
 from project_b.hybrid import run_hybrid
 
 
+# Show one tax example, one clarification and one data-quality example.
 def main():
     profile = TaxProfile(1275010, "2025-26", 35, True)
     comparison = compare(profile)

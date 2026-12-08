@@ -8,6 +8,7 @@ from common.io import ROOT, write_json
 from project_a.tests.oracle import expected_tax
 
 
+# Build expected tax cases using the separate test oracle.
 def main():
     cases = []
     thresholds = [

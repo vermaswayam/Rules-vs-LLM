@@ -4,6 +4,7 @@ from common.gemini import Gemini
 from common.io import ROOT, read_json, write_json, digest
 
 
+# Copy only recorded assignment jobs for offline replay.
 def export():
     identifiers = set()
     for name in ['live_progress.json', 'live_progress_initial_503.json']:

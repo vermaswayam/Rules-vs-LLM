@@ -7,9 +7,11 @@ import random
 from .data import PROBLEMS, timestamp
 
 
+# Add one kind of problem and return its labels separately for scoring.
 def inject(clean, problem, rate=0.05, seed=2026, reference=None):
     if problem not in PROBLEMS or not 0 <= rate <= 1 or not clean:
         raise ValueError("Unknown corruption, invalid rate or empty batch")
+    # Copy the batch so the original data stays unchanged.
     rows = deepcopy(clean)
     rng = random.Random(seed)
     requested = round(len(rows) * rate)
@@ -52,6 +54,7 @@ def inject(clean, problem, rate=0.05, seed=2026, reference=None):
             for i, r in enumerate(rows)
             if r.get("agency") == agency and r.get("descriptor") is not None
         ]
+    # Some rows cannot support a particular corruption, so cap the count.
     count = min(requested, len(eligible))
     chosen = sorted(rng.sample(eligible, count))
     if problem == "schema_change":

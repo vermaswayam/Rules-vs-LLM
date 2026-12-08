@@ -1,21 +1,21 @@
 {
   "status": "complete",
   "pending": [],
-  "test_methods": 29,
+  "test_methods": 31,
   "tax_fixtures": 916,
   "description_fixtures": 50,
   "nyc_rows": 12000,
   "python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
   "platform": "Windows-11-10.0.26300-SP0",
-  "run_at_utc": "2026-11-20T17:39:02.635829+00:00",
-  "elapsed_seconds": 257.1817125000525,
+  "run_at_utc": "2026-12-08T04:42:02.692744+00:00",
+  "elapsed_seconds": 109.29875240000547,
   "parameters": {
-    "live": true,
+    "live": false,
     "fetch": false,
     "live_limit": null,
     "rows": 1200,
     "llm_rows": 64,
-    "require_complete": true
+    "require_complete": false
   },
   "implementation_hashes": {
     "project_a/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -54,13 +54,13 @@
     "scripts/live_experiments.py": "cbf3003e6068bb262da85c893b98a3b11d9b2a48488fcd65281fb699ce4e9b71",
     "scripts/prepare_official_checks.py": "eb8842feb56cff151167846608e361776c5b362008ad213ad07f03e2f11ace23",
     "scripts/probe_official_calculator.py": "c8808bba7c46f51faaa5976504aea762e2f13581687fc3caaf3e77710536815a",
-    "scripts/render_reports.py": "8b0b64f43299640b4e0ba67b4ef06dac934df732bc7f546f33e45c63c241dabc",
+    "scripts/render_reports.py": "b1c3342ba1eb2c1750cf4655868b59eb0b6a31802c6c5f03b934376f393148be",
     "scripts/review_compilation.py": "c82ccc416eb5f6f6590e8427de0427f4e03c99a1778b23625f9e7c0abbd6fcd8",
     "scripts/verify_official.py": "4a60c00f9e6994f678cb50e2931ee9639d7a0f28c8262c517703524cfdf70ae4",
     "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "tests/test_cohort.py": "f2dd2238f1888ba646731b91618e7c64fbe11af66389f8cb763be948ad97fac5",
     "tests/test_llm_contracts.py": "fb8a3f57646edf3cade84c150e264699e6b18d20e15ec4a741c500c0a53d45a5",
-    "tests/test_service.py": "bd18151f18c749bcde8c88658777df81a53ea4164d9b0a833c37aae0f90c3ba8"
+    "tests/test_service.py": "91cc5a641374f4d076e45f3fb9848732c86df28a552fab915dc05d3d22da82c4"
   },
   "fixture_hashes": {
     "project_a/tests/fixtures/comparison_cohort.json": "bd10816794ceec612f926123f34586378ec35ef23d0dd7de716032b7c7da6a79",
@@ -69,8 +69,8 @@
     "project_a/tests/fixtures/tax_cases.json": "f4d17f0d9f10f9ed3f097974220b4c826b3620f1eec8069cc28cdd7adf67a6c0"
   },
   "report_hashes": {
-    "RESULTS_A.md": "da307b6d763455e6c06da3cac25bc32a68b3db71ca1c828bdc9192fae1ab5713",
-    "RESULTS_B.md": "1fdd62793a91fe9051f4fd7d24dc7da2fdc5f91da27ee68bdfd016e33c9ac6d0",
-    "DECISION_MATRIX.md": "56365cbd8a9c54cc700ebc99ab73e217d1eefa38a4076f618bba688a5fa70316"
+    "RESULTS_A.md": "7a70517b8be8d76ca358db6f4a57cb371144f978a4014674e103931551e1d30e",
+    "RESULTS_B.md": "ee6eb4c8f786d4966f1c739978feecd7023fdad45a499505e40f8bc33d5033ec",
+    "DECISION_MATRIX.md": "3d71dfe152df229b77576a34ecaa19044e567ee043eabdf85d94c7d01eeaeb68"
   }
 }
